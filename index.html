@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naresh Vesamsetti — Technical Customer Success Manager & MuleSoft Architect</title>
+<meta name="description" content="Naresh Vesamsetti — Technical Customer Success Manager and MuleSoft Architect with 9+ years in enterprise integration, API-led architecture, and AI-enabled solutions. Managing a ~$15M ARR portfolio with 100% renewals.">
+<meta property="og:title" content="Naresh Vesamsetti — Technical CSM & MuleSoft Architect">
+<meta property="og:description" content="9+ years in enterprise integration & customer success. ~$15M ARR portfolio, 100% renewals, FY27 Executive Impact Award.">
+<meta property="og:image" content="naresh.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ THEME TOKENS ============ */
+  :root[data-theme="dark"]{
+    --bg:#0C1424; --bg-2:#111C30; --surface:#15223A; --surface-2:#1A2A45;
+    --line:#223450; --line-soft:#1B2A42;
+    --ink:#EAF1FB; --ink-soft:#A9B8D0; --ink-faint:#6D7F9C;
+    --signal:#35D0C4; --signal-dim:#1E8E86; --amber:#F2B34B; --node:#5C7CFF;
+    --shadow:0 18px 40px -20px rgba(0,0,0,.6);
+    --photo-ring:rgba(53,208,196,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#F3F6FB; --bg-2:#FFFFFF; --surface:#FFFFFF; --surface-2:#F0F4FA;
+    --line:#DCE4F0; --line-soft:#E7EDF6;
+    --ink:#132036; --ink-soft:#49596F; --ink-faint:#8395AC;
+    --signal:#0E9E92; --signal-dim:#13B7A8; --amber:#C98417; --node:#3758E0;
+    --shadow:0 18px 40px -24px rgba(26,52,102,.28);
+    --photo-ring:rgba(14,158,146,.28);
+  }
+  :root{--maxw:1080px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif; line-height:1.65;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    transition:background .4s ease,color .4s ease;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-0.02em}
+  a{color:var(--signal);text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  section{padding:92px 0}
+  .sec-tag{color:var(--signal);font-weight:600;font-size:.82rem;letter-spacing:.04em;margin-bottom:10px}
+
+  /* ============ NAV ============ */
+  nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem;color:var(--ink)}
+  .brand span{color:var(--signal)}
+  .nav-right{display:flex;align-items:center;gap:26px}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{color:var(--ink-soft);font-size:.92rem;font-weight:500;transition:color .18s}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:760px){.nav-links{display:none}}
+  /* theme toggle */
+  .toggle{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:5px 7px;cursor:pointer;transition:border-color .2s}
+  .toggle:hover{border-color:var(--signal)}
+  .toggle svg{width:16px;height:16px;display:block}
+  .toggle .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--ink-faint);transition:.2s}
+  :root[data-theme="dark"] .toggle .moon{background:var(--surface-2);color:var(--signal)}
+  :root[data-theme="light"] .toggle .sun{background:var(--surface-2);color:var(--amber)}
+
+  /* ============ HERO ============ */
+  .hero{padding:66px 0 76px}
+  .hero-grid{display:grid;grid-template-columns:1fr 360px;gap:52px;align-items:center}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.5rem);font-weight:700;margin-bottom:18px}
+  .hero .role{display:block;color:var(--ink-soft);font-weight:500;font-size:clamp(1.05rem,2.3vw,1.4rem);margin-top:14px}
+  .lead{color:var(--ink-soft);font-size:1.06rem;max-width:56ch;margin-bottom:28px}
+  .cta-row{display:flex;gap:13px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:.95rem;
+    transition:transform .15s ease,background .2s,border-color .2s,color .2s;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--signal);color:#04211F}
+  :root[data-theme="light"] .btn-primary{color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--signal);color:var(--signal)}
+  /* photo */
+  .photo-wrap{position:relative;justify-self:center}
+  .photo-wrap img{width:300px;height:300px;object-fit:cover;border-radius:22px;border:1px solid var(--line);
+    box-shadow:var(--shadow);display:block}
+  .photo-wrap::after{content:"";position:absolute;inset:-10px;border-radius:30px;
+    background:radial-gradient(120px 120px at 70% 20%,var(--photo-ring),transparent 70%);z-index:-1}
+  .badge{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    font-size:.82rem;font-weight:600;color:var(--ink);box-shadow:var(--shadow)}
+  .badge b{color:var(--amber)}
+
+  /* ============ EXECUTIVE SNAPSHOT ============ */
+  .snapshot{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .snap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  @media(max-width:720px){.snap-grid{grid-template-columns:repeat(2,1fr)}}
+  .snap-cell{background:var(--bg-2);padding:26px 22px}
+  .snap-cell .num{font-family:'Space Grotesk';font-size:2.05rem;font-weight:700;color:var(--amber)}
+  .snap-cell .cap{color:var(--ink-soft);font-size:.86rem;margin-top:4px;line-height:1.4}
+  .snap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .snap-head h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:600}
+  .snap-head p{color:var(--ink-soft);font-size:.98rem;max-width:46ch}
+  .award{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px 20px;border-radius:12px;
+    background:var(--surface-2);border:1px solid var(--line)}
+  .award .star{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+  .award div{font-size:.95rem;color:var(--ink-soft)}
+  .award b{color:var(--ink)}
+
+  /* ============ SECTION HEAD ============ */
+  .sec-head{margin-bottom:42px;max-width:62ch}
+  .sec-head h2{font-size:clamp(1.6rem,3.6vw,2.15rem);font-weight:600;margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft);font-size:1.02rem}
+
+  /* ============ ABOUT + TOPOLOGY ============ */
+  .about-split{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+  @media(max-width:860px){.about-split{grid-template-columns:1fr;gap:36px}}
+  .about-body{color:var(--ink-soft);font-size:1.05rem;max-width:62ch}
+  .about-body p+p{margin-top:16px}
+  .about-body strong{color:var(--ink);font-weight:600}
+  .topo{width:100%;max-width:400px;display:block;margin:0 auto}
+  .topo .edge{fill:none;stroke:var(--signal-dim);stroke-width:1.6;opacity:.55}
+  .node-box{fill:var(--surface);stroke:var(--line);stroke-width:1}
+  .node-label{fill:var(--ink-soft);font-family:'Inter';font-size:11px;font-weight:600}
+  .hub-ring{fill:var(--bg-2);stroke:var(--node);stroke-width:1.5}
+  .hub-core{fill:var(--node)}
+  .hub-label{fill:var(--ink);font-family:'Space Grotesk';font-size:12px;font-weight:700;text-anchor:middle}
+  .topo .pulse{fill:none;stroke:var(--signal);stroke-width:2;stroke-dasharray:6 180;opacity:0;
+    animation:flow 2.8s linear infinite}
+  @keyframes flow{0%{opacity:0}12%{opacity:.9}88%{opacity:.9}100%{stroke-dashoffset:-186;opacity:0}}
+  @media(prefers-reduced-motion:reduce){.topo .pulse{animation:none;display:none}}
+
+  /* ============ EXPERIENCE PORTFOLIO (TABS) ============ */
+  .exp{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabs{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:12px;padding:5px;margin-bottom:34px;flex-wrap:wrap}
+  .tab{border:none;background:transparent;color:var(--ink-soft);font-family:'Inter';font-weight:600;font-size:.9rem;
+    padding:9px 18px;border-radius:9px;cursor:pointer;transition:.18s}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--signal);color:#04211F}
+  :root[data-theme="light"] .tab[aria-selected="true"]{color:#fff}
+  .exp-count{color:var(--ink-faint);font-size:.85rem;margin-bottom:22px;transition:opacity .2s}
+
+  .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.exp-grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;
+    transition:border-color .2s,transform .2s,box-shadow .2s,opacity .35s,scale .35s;position:relative;overflow:hidden}
+  .card.role-card{cursor:pointer}
+  .card:hover{border-color:var(--signal-dim);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .card.hide{display:none}
+  .card .kcat{position:absolute;top:0;left:0;height:100%;width:4px;background:var(--signal)}
+  .card.cat-tech .kcat{background:var(--node)}
+  .card.cat-cs .kcat{background:var(--amber)}
+  .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .card .c-role{font-family:'Space Grotesk';font-weight:600;font-size:1.1rem;color:var(--ink)}
+  .card .c-co{color:var(--signal);font-weight:500;font-size:.92rem;margin-top:2px}
+  .card .c-date{color:var(--ink-faint);font-size:.82rem;white-space:nowrap}
+  .pill{display:inline-block;font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:12px;
+    border:1px solid var(--line);color:var(--ink-faint)}
+  .pill.cs{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+  .pill.tech{color:var(--node);border-color:color-mix(in srgb,var(--node) 40%,transparent)}
+  .card .c-body{color:var(--ink-soft);font-size:.94rem;margin-top:14px;max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .35s ease,opacity .3s ease,margin .3s}
+  .card.open .c-body{max-height:340px;opacity:1}
+  .card .expand{margin-top:14px;font-size:.82rem;color:var(--signal);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .card .expand svg{width:13px;height:13px;transition:transform .3s}
+  .card.open .expand svg{transform:rotate(180deg)}
+
+  /* ============ SKILLS ============ */
+  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:820px){.skill-cols{grid-template-columns:1fr}}
+  .skill-group h3{font-size:1.02rem;color:var(--ink);margin-bottom:15px;font-weight:600}
+  .skill-group h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;
+    background:var(--signal);margin-right:10px;vertical-align:middle}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);padding:6px 13px;
+    border-radius:7px;font-size:.84rem;font-weight:500;transition:.18s}
+  .chip:hover{border-color:var(--signal);color:var(--ink)}
+
+  /* ============ PROJECTS ============ */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;
+    transition:border-color .2s,transform .2s,box-shadow .2s}
+  .proj:hover{border-color:var(--signal-dim);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .proj .pname{font-family:'Space Grotesk';font-weight:600;font-size:1.15rem;color:var(--ink)}
+  .proj .psub{color:var(--signal);font-size:.84rem;margin:6px 0 13px;font-weight:500}
+  .proj p{color:var(--ink-soft);font-size:.95rem}
+  .proj .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+  .proj .stack span{font-size:.75rem;color:var(--ink-faint);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+
+  /* ============ CREDENTIALS ============ */
+  .cred{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cred-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
+  @media(max-width:760px){.cred-grid{grid-template-columns:1fr;gap:28px}}
+  .sub3{font-size:1.02rem;color:var(--ink);margin-bottom:10px;font-weight:600;font-family:'Space Grotesk'}
+  .cert-list{list-style:none}
+  .cert-list li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink-soft);
+    display:flex;align-items:center;gap:12px;font-size:.96rem}
+  .cert-list li:last-child{border-bottom:none}
+  .cert-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+  .ee-block p{color:var(--ink-soft);font-size:.92rem;margin-bottom:4px}
+  .ee-block p b{color:var(--ink);font-weight:600}
+
+  /* ============ CONTACT ============ */
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;margin-bottom:14px}
+  .contact p{color:var(--ink-soft);max-width:54ch;margin:0 auto 30px;font-size:1.04rem}
+  .contact-links{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+
+  footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--ink-faint);font-size:.85rem}
+  footer a{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">Naresh<span>.</span>V</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#snapshot">Snapshot</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#credentials">Credentials</a>
+      </div>
+      <button class="toggle" id="themeToggle" aria-label="Switch light / dark theme" title="Switch theme">
+        <span class="ic sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <span class="ic moon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="sec-tag">Technical Customer Success · MuleSoft Architect</p>
+        <h1>Naresh Vesamsetti
+          <span class="role">I connect enterprise systems — and the teams that depend on them.</span>
+        </h1>
+        <p class="lead">Nine years turning complex API-led and AI-enabled integration into measurable
+          business outcomes. Today I steward a ~$15M ARR portfolio of strategic enterprise accounts,
+          from target-state architecture through adoption, renewal, and expansion.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="Naresh_Vesamsetti_Resume.pdf" download>Download résumé</a>
+          <a class="btn btn-ghost" href="#experience">View experience</a>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <img src="naresh.jpg" alt="Naresh Vesamsetti, Technical Customer Success Manager" width="300" height="300">
+        <span class="badge">Hyderabad, India · <b>9+ yrs</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EXECUTIVE SNAPSHOT ============ -->
+<section id="snapshot" class="snapshot">
+  <div class="wrap">
+    <div class="snap-head">
+      <div>
+        <p class="sec-tag">Executive Snapshot</p>
+        <h2>The portfolio, at a glance</h2>
+      </div>
+      <p>A quick read for recruiters and leaders: the scale I operate at and the outcomes I'm accountable for.</p>
+    </div>
+    <div class="snap-grid">
+      <div class="snap-cell"><div class="num">~$15M</div><div class="cap">ARR portfolio across 7–8 strategic accounts</div></div>
+      <div class="snap-cell"><div class="num">100%</div><div class="cap">Renewal rate on eligible renewals</div></div>
+      <div class="snap-cell"><div class="num">~25%</div><div class="cap">Portfolio expansion driven</div></div>
+      <div class="snap-cell"><div class="num">10,000+</div><div class="cap">Employees served by one HR/payroll integration</div></div>
+    </div>
+    <div class="award">
+      <span class="star"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 6 21.4l1.4-6.8L2.3 9.9l6.9-.8z"/></svg></span>
+      <div><b>FY27 Q2 Executive Impact Award — Operational Excellence (Salesforce).</b>
+        For designing an AI-powered operational dashboard that cut manual interventions and sharpened portfolio health tracking.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-split">
+      <div>
+        <p class="sec-tag">About</p>
+        <div class="sec-head" style="margin-bottom:24px">
+          <h2>Part architect, part trusted advisor</h2>
+        </div>
+        <div class="about-body">
+          <p>I'm a Technical Customer Success Manager and MuleSoft Architect based in Hyderabad, India, with
+            over nine years spanning hands-on integration engineering and strategic account leadership. I started
+            building microservices and provisioning workflows, grew into designing API-led integrations across
+            Salesforce, SAP, Workday, Oracle, and ServiceNow, and now set target-state architecture and multi-year
+            integration and AI roadmaps for enterprise customers.</p>
+          <p>What I enjoy most is the translation layer: taking a tangle of hybrid-cloud requirements and turning it
+            into an architecture a team can build, a roadmap a CXO can fund, and <strong>outcomes everyone can
+            measure</strong>.</p>
+        </div>
+      </div>
+      <div>
+        <svg class="topo" viewBox="0 0 420 360" role="img" aria-label="Enterprise systems connected through a central API-led hub">
+          <g>
+            <line class="edge" x1="70" y1="60" x2="210" y2="180"/><line class="edge" x1="60" y1="180" x2="210" y2="180"/>
+            <line class="edge" x1="70" y1="300" x2="210" y2="180"/><line class="edge" x1="350" y1="60" x2="210" y2="180"/>
+            <line class="edge" x1="360" y1="180" x2="210" y2="180"/><line class="edge" x1="350" y1="300" x2="210" y2="180"/>
+          </g>
+          <g>
+            <line class="pulse" style="animation-delay:.2s" x1="70" y1="60" x2="210" y2="180"/>
+            <line class="pulse" style="animation-delay:.9s" x1="60" y1="180" x2="210" y2="180"/>
+            <line class="pulse" style="animation-delay:1.4s" x1="350" y1="60" x2="210" y2="180"/>
+            <line class="pulse" style="animation-delay:1.9s" x1="360" y1="180" x2="210" y2="180"/>
+            <line class="pulse" style="animation-delay:.6s" x1="70" y1="300" x2="210" y2="180"/>
+            <line class="pulse" style="animation-delay:2.3s" x1="350" y1="300" x2="210" y2="180"/>
+          </g>
+          <g>
+            <g transform="translate(14,44)"><rect class="node-box" width="100" height="32" rx="7"/><text class="node-label" x="50" y="21" text-anchor="middle">Salesforce</text></g>
+            <g transform="translate(4,164)"><rect class="node-box" width="100" height="32" rx="7"/><text class="node-label" x="50" y="21" text-anchor="middle">SAP</text></g>
+            <g transform="translate(14,284)"><rect class="node-box" width="100" height="32" rx="7"/><text class="node-label" x="50" y="21" text-anchor="middle">Workday</text></g>
+            <g transform="translate(306,44)"><rect class="node-box" width="100" height="32" rx="7"/><text class="node-label" x="50" y="21" text-anchor="middle">Oracle</text></g>
+            <g transform="translate(316,164)"><rect class="node-box" width="100" height="32" rx="7"/><text class="node-label" x="50" y="21" text-anchor="middle">ServiceNow</text></g>
+            <g transform="translate(306,284)"><rect class="node-box" width="100" height="32" rx="7"/><text class="node-label" x="50" y="21" text-anchor="middle">Agentforce</text></g>
+          </g>
+          <circle class="hub-ring" cx="210" cy="180" r="42"/><circle class="hub-core" cx="210" cy="180" r="7"/>
+          <text class="hub-label" x="210" y="160">API-led</text><text class="hub-label" x="210" y="208">hub</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE PORTFOLIO (interactive tabs) ============ -->
+<section id="experience" class="exp">
+  <div class="wrap">
+    <p class="sec-tag">Experience Portfolio</p>
+    <div class="sec-head">
+      <h2>Filter by what you're hiring for</h2>
+      <p>Click a lens below — or open any role to read the detail. Every card is tagged so you can scan the
+        customer-success story and the technical story separately.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filter experience">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">All experience</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="cs">Customer Success</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="tech">Technical &amp; Integration</button>
+    </div>
+    <div class="exp-count" id="expCount"></div>
+
+    <div class="exp-grid" id="expGrid">
+      <!-- current role: both -->
+      <article class="card role-card cat-cs" data-cat="cs tech" tabindex="0" aria-expanded="false">
+        <span class="kcat"></span>
+        <div class="card-top">
+          <div><div class="c-role">Technical Customer Success Manager</div><div class="c-co">Salesforce (MuleSoft)</div></div>
+          <div class="c-date">Jun 2025 — Present</div>
+        </div>
+        <span class="pill cs">Customer Success</span> <span class="pill tech">Technical</span>
+        <div class="c-body">Steward a ~$15M ARR portfolio of 7–8 strategic enterprise accounts. Design target-state
+          architectures and multi-year integration & AI roadmaps, advise on API-led connectivity and event-driven
+          patterns, and orchestrate Sales, Services, Engineering, and Support to drive adoption, renewal, and expansion.
+          Built an AI-powered operational dashboard recognized with the FY27 Q2 Executive Impact Award.</div>
+        <span class="expand">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+
+      <article class="card role-card cat-tech" data-cat="tech cs" tabindex="0" aria-expanded="false">
+        <span class="kcat"></span>
+        <div class="card-top">
+          <div><div class="c-role">Senior Associate</div><div class="c-co">Cognizant</div></div>
+          <div class="c-date">Feb 2025 — Jun 2025</div>
+        </div>
+        <span class="pill tech">Technical</span> <span class="pill cs">Customer Success</span>
+        <div class="c-body">Led API-led architecture initiatives across Solace and Oracle, translated enterprise
+          requirements with business and technical stakeholders, supported HR/payroll integrations and a regulated
+          pharmaceutical program, and modernized batch-processing workflows for a 20% gain in processing performance.</div>
+        <span class="expand">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+
+      <article class="card role-card cat-tech" data-cat="tech" tabindex="0" aria-expanded="false">
+        <span class="kcat"></span>
+        <div class="card-top">
+          <div><div class="c-role">Senior Analyst L2</div><div class="c-co">Deloitte</div></div>
+          <div class="c-date">May 2021 — Feb 2025</div>
+        </div>
+        <span class="pill tech">Technical</span>
+        <div class="c-body">Designed API-led integrations connecting Salesforce, ServiceNow, SAP, and Workday. Cut
+          processing time 20% through delta-processing optimization and reduced downtime 15% via automated error
+          handling and ServiceNow ticket generation. Built a Workday–SAP HR/payroll integration serving 10,000+
+          employees globally.</div>
+        <span class="expand">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+
+      <article class="card role-card cat-tech" data-cat="tech" tabindex="0" aria-expanded="false">
+        <span class="kcat"></span>
+        <div class="card-top">
+          <div><div class="c-role">Software Engineer</div><div class="c-co">JoulestoWatts</div></div>
+          <div class="c-date">Aug 2019 — May 2021</div>
+        </div>
+        <span class="pill tech">Technical</span>
+        <div class="c-body">Developed API-led integrations and automated data-processing workflows (20% faster
+          processing) and implemented automated error notification and ServiceNow ticket generation (15% less downtime).</div>
+        <span class="expand">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+
+      <article class="card role-card cat-tech" data-cat="tech" tabindex="0" aria-expanded="false">
+        <span class="kcat"></span>
+        <div class="card-top">
+          <div><div class="c-role">Software Developer</div><div class="c-co">Experis IT (for IBM / AT&amp;T)</div></div>
+          <div class="c-date">Jan 2017 — Jul 2018</div>
+        </div>
+        <span class="pill tech">Technical</span>
+        <div class="c-body">Built microservices and enterprise provisioning workflows for the IBM / AT&amp;T Global
+          Provisioning System, automating transaction-processing and backend integration to reduce manual errors 25%.</div>
+        <span class="expand">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <p class="sec-tag">Capabilities</p>
+    <div class="sec-head">
+      <h2>What I work with</h2>
+      <p>The platforms, patterns, and practices behind the outcomes.</p>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-group">
+        <h3>Integration & Platform</h3>
+        <div class="chips">
+          <span class="chip">MuleSoft Anypoint</span><span class="chip">DataWeave</span><span class="chip">RAML</span>
+          <span class="chip">REST / SOAP</span><span class="chip">API Governance</span><span class="chip">API Lifecycle</span>
+          <span class="chip">Event-Driven (Solace, JMS, MQ)</span><span class="chip">OAuth / JWT / TLS</span>
+          <span class="chip">MUnit</span><span class="chip">CI/CD</span><span class="chip">Terraform / IaC</span>
+          <span class="chip">Anypoint Monitoring</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>AI & Systems</h3>
+        <div class="chips">
+          <span class="chip">Salesforce Agentforce</span><span class="chip">Model Context Protocol (MCP)</span>
+          <span class="chip">AI-Led Integration</span><span class="chip">Agent Fabric</span><span class="chip">Enterprise Architecture</span>
+          <span class="chip">Salesforce</span><span class="chip">SAP</span><span class="chip">Workday</span>
+          <span class="chip">Oracle</span><span class="chip">ServiceNow</span><span class="chip">MySQL / SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Customer Success</h3>
+        <div class="chips">
+          <span class="chip">Strategic Account Management</span><span class="chip">Value Realization</span>
+          <span class="chip">Renewals & Expansion</span><span class="chip">CXO Engagement</span>
+          <span class="chip">Customer Health</span><span class="chip">Adoption</span>
+          <span class="chip">Escalation Management</span><span class="chip">Enablement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <p class="sec-tag">Selected Work</p>
+    <div class="sec-head">
+      <h2>Transformations that moved a number</h2>
+      <p>Programs where architecture translated into real operational gain.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="pname">AI-Powered Operational Dashboard</div>
+        <div class="psub">Portfolio health · FY27 Executive Impact Award</div>
+        <p>Designed and built an AI-powered dashboard that reduced manual interventions and streamlined portfolio
+          health tracking across strategic accounts — recognized with Salesforce's FY27 Q2 Executive Impact Award.</p>
+        <div class="stack"><span>Agentforce</span><span>MCP</span><span>Analytics</span></div>
+      </div>
+      <div class="proj">
+        <div class="pname">Sakura — Global HR & Payroll</div>
+        <div class="psub">Integration serving 10,000+ employees</div>
+        <p>Built integration capabilities for an automated HR/payroll solution processing data for more than
+          10,000 employees globally, connecting Workday and SAP with reliable, monitored data flows.</p>
+        <div class="stack"><span>Workday</span><span>SAP</span><span>HANA</span><span>MuleSoft</span></div>
+      </div>
+      <div class="proj">
+        <div class="pname">Jupiter — Salesforce Data Modernization</div>
+        <div class="psub">Legacy migration via reusable APIs</div>
+        <p>Migrated legacy enterprise data into Salesforce using reusable REST APIs, enabling scalable
+          cross-system synchronization and a cleaner foundation for downstream adoption.</p>
+        <div class="stack"><span>Salesforce</span><span>REST APIs</span><span>MuleSoft</span></div>
+      </div>
+      <div class="proj">
+        <div class="pname">Regulated Batch Modernization</div>
+        <div class="psub">Pharmaceutical · compliance-critical</div>
+        <p>Modernized batch-processing workflows in a highly regulated pharmaceutical program, delivering a 20%
+          improvement in processing performance while preserving data integrity and compliance.</p>
+        <div class="stack"><span>Solace</span><span>Oracle</span><span>MuleSoft</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section id="credentials" class="cred">
+  <div class="wrap">
+    <p class="sec-tag">Credentials</p>
+    <div class="sec-head">
+      <h2>Certifications, education & recognition</h2>
+    </div>
+    <div class="cred-grid">
+      <div>
+        <div class="sub3">Certifications</div>
+        <ul class="cert-list">
+          <li>MuleSoft Platform Architect</li>
+          <li>MuleSoft Certified Developer — Level 1 (Mule 4)</li>
+          <li>MuleSoft Catalyst</li>
+          <li>Salesforce Certified Agentforce Specialist</li>
+          <li>Claude Certified Architect — Foundations</li>
+          <li>Claude Certified Associate — Foundations</li>
+        </ul>
+        <div class="sub3" style="margin-top:26px">Recognition</div>
+        <ul class="cert-list">
+          <li>FY27 Q2 Executive Impact Award — Operational Excellence (Salesforce)</li>
+          <li>Deloitte Best Employee Award</li>
+          <li>Salesforce Legend Batch</li>
+        </ul>
+      </div>
+      <div class="ee-block">
+        <div class="sub3">Executive Education</div>
+        <p><b>Indian School of Business (ISB)</b></p>
+        <p>AI for Leaders: Strategy to Action — enterprise AI strategy, adoption frameworks, and translating AI
+          capabilities into measurable business value.</p>
+        <p style="margin-top:10px">Business Storytelling & Executive Presence — C-suite communication, narrative
+          structuring, and influencing executive stakeholders.</p>
+        <p style="margin-top:16px"><b>IIM Bangalore (IIMB)</b></p>
+        <p>Corporate Governance in the Age of AI — AI risk management, ethical governance, regulatory compliance,
+          and board-level oversight.</p>
+        <p style="margin-top:16px"><b>Education</b></p>
+        <p>B.Tech, Computer Science — JNTUH / Nishitha College of Engineering & Technology, 2015</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="sec-tag" style="text-align:center">Contact</p>
+    <h2>Let's build something that connects.</h2>
+    <p>Open to conversations about enterprise integration, customer success leadership, and AI-enabled
+      architecture. The fastest way to reach me is email or LinkedIn.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:vesamsettinaresh@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/nareshvesamsetti/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="tel:+919533618123">+91 95336 18123</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Hyderabad, India · <a href="mailto:vesamsettinaresh@gmail.com">vesamsettinaresh@gmail.com</a>
+    &nbsp;·&nbsp; © <span id="yr"></span> Naresh Vesamsetti
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* ---- Theme toggle (persisted) ---- */
+  var root=document.documentElement, tbtn=document.getElementById('themeToggle');
+  try{var saved=localStorage.getItem('theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  tbtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+
+  /* ---- Experience tabs (filter) ---- */
+  var tabs=document.querySelectorAll('.tab'),
+      cards=Array.prototype.slice.call(document.querySelectorAll('#expGrid .card')),
+      countEl=document.getElementById('expCount');
+  function applyFilter(f){
+    var shown=0;
+    cards.forEach(function(c){
+      var cats=(c.getAttribute('data-cat')||'').split(' ');
+      var match = f==='all' || cats.indexOf(f)>-1;
+      c.classList.toggle('hide',!match);
+      if(match) shown++;
+    });
+    var label = f==='all'?'Showing all '+shown+' roles'
+              : f==='cs' ?'Showing '+shown+' roles with a customer-success focus'
+              :           'Showing '+shown+' roles with a technical focus';
+    countEl.textContent=label;
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+      t.setAttribute('aria-selected','true');
+      applyFilter(t.getAttribute('data-filter'));
+    });
+  });
+  applyFilter('all');
+
+  /* ---- Expand/collapse role cards ---- */
+  cards.forEach(function(c){
+    function toggle(){var o=c.classList.toggle('open');c.setAttribute('aria-expanded',o);
+      c.querySelector('.expand').firstChild.textContent=o?'Show less ':'Read more ';}
+    c.addEventListener('click',function(e){ if(e.target.closest('a'))return; toggle(); });
+    c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
+  });
+</script>
+</body>
+</html>
