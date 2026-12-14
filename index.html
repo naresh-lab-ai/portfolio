@@ -275,8 +275,8 @@
   .tab:hover{color:var(--ink)}
   .tab[aria-selected="true"]{color:#04211F}
   :root[data-theme="light"] .tab[aria-selected="true"]{color:#fff}
-  .tab-glider{position:absolute;top:5px;bottom:5px;border-radius:9px;background:linear-gradient(135deg,var(--signal),var(--signal-dim));
-    transition:left .3s cubic-bezier(.2,.7,.3,1),width .3s cubic-bezier(.2,.7,.3,1);z-index:0}
+  .tab-glider{position:absolute;top:5px;left:5px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--signal),var(--signal-dim));
+    transition:left .3s cubic-bezier(.2,.7,.3,1),top .3s cubic-bezier(.2,.7,.3,1),width .3s cubic-bezier(.2,.7,.3,1),height .3s cubic-bezier(.2,.7,.3,1);z-index:0}
   .exp-count{color:var(--ink-faint);font-size:.85rem;margin:14px 0 24px}
   .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media(max-width:760px){.exp-grid{grid-template-columns:1fr}}
@@ -622,6 +622,8 @@
     .cred-stats{gap:10px}
     .cs-item .cs-n{font-size:1.5rem}
     .flip{height:150px}
+    .tabs{display:flex;flex-direction:column;width:100%;gap:2px}
+    .tab{width:100%;text-align:center}
     .recog-card.hero-award{flex-direction:column;text-align:center;align-items:center}
     .section-h,h2{font-size:clamp(1.7rem,6.5vw,2.2rem)}
     .totop{right:14px;bottom:14px;width:42px;height:42px}
@@ -1309,7 +1311,8 @@
       tabs=document.querySelectorAll('.tab'),
       cards=Array.prototype.slice.call(document.querySelectorAll('#expGrid .card')),
       countEl=document.getElementById('expCount');
-  function moveGlider(t){ glider.style.left=t.offsetLeft+'px'; glider.style.width=t.offsetWidth+'px'; }
+  function moveGlider(t){ glider.style.left=t.offsetLeft+'px'; glider.style.top=t.offsetTop+'px';
+    glider.style.width=t.offsetWidth+'px'; glider.style.height=t.offsetHeight+'px'; }
   function applyFilter(f){
     var shown=0;
     cards.forEach(function(c){var cats=(c.getAttribute('data-cat')||'').split(' ');
